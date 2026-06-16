@@ -183,14 +183,46 @@
   .tcard .cap-wrap img:hover{opacity:.9}
   .tcard .link-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:.85rem;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid #cfe2f6;padding:7px 13px;border-radius:999px;text-decoration:none;transition:background .15s}
   .tcard .link-chip:hover{background:#dcecfa}
-  .tcard .date{font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:5px;display:flex;align-items:center;gap:6px}
+  .tcard .date{font-size:.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+  .tcard .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
 
   .empty,.loading{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;font-size:.96rem;background:var(--card);border:1px dashed var(--border);border-radius:var(--radius)}
   .empty .cta{margin-top:14px}
   .spinner{width:26px;height:26px;border:3px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
   @keyframes spin{to{transform:rotate(360deg)}}
 
+  /* ===== Logo collège ===== */
+  .college-logo{height:78px;width:auto;display:block;margin:0 auto 14px}
+
+  /* ===== Lien Statistiques (accueil) ===== */
+  .stats-link{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;cursor:pointer;font:inherit;font-weight:600;color:var(--accent-dark);transition:transform .15s,box-shadow .15s}
+  .stats-link:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+  /* ===== Bouton Utile ===== */
+  .tcard .actions{display:flex;align-items:center;margin-top:2px}
+  .like-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.84rem;font-weight:600;color:var(--muted);background:#f4f6fa;border:1px solid var(--border);padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .like-btn:hover{background:var(--accent-soft);color:var(--accent-dark);border-color:#cfe2f6}
+  .like-btn.liked{background:var(--ok-soft);color:var(--ok);border-color:#bfe6cd;cursor:default}
+  .like-btn .like-n{font-weight:700}
+
+  /* ===== Statistiques ===== */
+  .stat-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-top:16px}
+  .stat-block h3{margin:0 0 14px;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .stat-total{display:flex;align-items:baseline;gap:10px}
+  .stat-total .big-num{font-size:2.6rem;font-weight:800;color:var(--accent-dark);line-height:1}
+  .stat-total .lbl{color:var(--muted)}
+  .bar-row{display:flex;align-items:center;gap:11px;margin:9px 0}
+  .bar-row .bl{flex:none;width:140px;font-size:.86rem;color:var(--text);display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-track{flex:1;display:block;background:#eef1f6;border-radius:999px;height:15px;overflow:hidden}
+  .bar-fill{display:block;height:100%;border-radius:999px;width:0;transition:width .6s ease}
+  .bar-fill.f-pos{background:var(--ok)} .bar-fill.f-mid{background:var(--mid)} .bar-fill.f-neg{background:var(--bad)}
+  .bar-fill.f-acc{background:var(--accent)} .bar-fill.f-teal{background:var(--teal)}
+  .bar-row .bn{flex:none;width:64px;text-align:right;font-size:.82rem;font-weight:600;color:var(--muted)}
+  @media (max-width:640px){.bar-row .bl{width:104px}}
+
   footer.page{text-align:center;margin-top:44px;color:var(--muted);font-size:.82rem}
+  footer.page .credit{margin-top:8px;font-size:.78rem;opacity:.85}
+  footer.page .credit b{color:var(--text);font-weight:600}
 
   @media (max-width:640px){
     header.page h1{font-size:1.55rem}
@@ -207,6 +239,7 @@
 
   <header class="page">
     <a class="home-link" href="#accueil">
+      <img class="college-logo" src="logo-college.png" alt="Collège Saint Pierre">
       <span class="badge">💬 Espace enseignants</span>
       <h1>Retours d'expérience IA</h1>
     </a>
@@ -232,7 +265,17 @@
         <p>Décrire en quelques lignes un usage de l'IA en classe, avec un lien ou une capture si vous le souhaitez.</p>
       </button>
     </div>
+    <button class="stats-link" data-go="stats">📊 Voir les statistiques</button>
     <div class="home-stat" id="homeStat"></div>
+  </section>
+
+  <!-- ============ VUE STATISTIQUES ============ -->
+  <section id="view-stats" class="view">
+    <div class="view-bar">
+      <button class="link-back" data-go="accueil">← Accueil</button>
+      <button class="btn-ghost" data-go="consulter">📖 Voir les retours</button>
+    </div>
+    <div id="statsBody"></div>
   </section>
 
   <!-- ============ VUE CONSULTER ============ -->
@@ -296,7 +339,10 @@
     </section>
   </section>
 
-  <footer class="page">Espace de partage entre enseignants — aucun compte requis. Merci de rester bienveillant·e et concret·ète.</footer>
+  <footer class="page">
+    Espace de partage entre enseignants — aucun compte requis. Merci de rester bienveillant·e et concret·ète.
+    <div class="credit">Collège Saint Pierre · Conçu par <b>Romain Blanchard</b></div>
+  </footer>
 </div>
 
 <script>
@@ -330,12 +376,13 @@ function initSelects(){fillSelect(matiere,MATIERES);fillSelect(fMatiere,MATIERES
 const $=id=>document.getElementById(id);
 
 /* ===== Navigation entre vues ===== */
-const VIEWS=['accueil','consulter','partager'];
+const VIEWS=['accueil','consulter','partager','stats'];
 function showView(name){
   if(!VIEWS.includes(name))name='accueil';
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   $('view-'+name).classList.add('active');
   if(name==='accueil')updateHomeStat();
+  if(name==='stats')computeStats();
   window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();location.hash=b.dataset.go;}});
@@ -347,6 +394,33 @@ function updateHomeStat(){
   $('homeStat').innerHTML = !loaded ? "" : (n>0
     ? `📋 <b>${n}</b> retour${n>1?'s':''} déjà partagé${n>1?'s':''} par vos collègues`
     : `✨ Soyez le premier à partager une expérience !`);
+}
+
+/* ===== Statistiques ===== */
+function computeStats(){
+  const body=$('statsBody');
+  if(!loaded){body.innerHTML='<div class="loading"><div class="spinner"></div>Chargement…</div>';return;}
+  const n=allT.length;
+  if(n===0){body.innerHTML='<div class="empty">Aucune donnée pour l\'instant.<div class="cta"><button class="btn-ghost" data-go="partager">✍️ Partager le premier retour</button></div></div>';return;}
+  const av={positif:0,mitige:0,negatif:0}, outils={}, mat={};
+  allT.forEach(t=>{
+    if(av[t.avis]!==undefined)av[t.avis]++;
+    const o=String(t.outil||'').trim(); if(o){const k=o.toLowerCase();(outils[k]||(outils[k]={label:o,c:0})).c++;}
+    const m=String(t.matiere||'').trim(); if(m)mat[m]=(mat[m]||0)+1;
+  });
+  const pct=v=>Math.round(v/n*100);
+  const avRow=(key,cls,emoji,label)=>`<div class="bar-row"><span class="bl">${emoji} ${label}</span><span class="bar-track"><span class="bar-fill ${cls}" style="width:${pct(av[key])}%"></span></span><span class="bn">${av[key]} · ${pct(av[key])}%</span></div>`;
+  const topOutils=Object.values(outils).sort((a,b)=>b.c-a.c).slice(0,6);
+  const maxO=topOutils.length?topOutils[0].c:1;
+  const oRows=topOutils.map(o=>`<div class="bar-row"><span class="bl" title="${esc(o.label)}">${esc(o.label)}</span><span class="bar-track"><span class="bar-fill f-acc" style="width:${Math.round(o.c/maxO*100)}%"></span></span><span class="bn">${o.c}</span></div>`).join('');
+  const topMat=Object.entries(mat).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxM=topMat.length?topMat[0][1]:1;
+  const mRows=topMat.map(([k,v])=>`<div class="bar-row"><span class="bl" title="${esc(k)}">${esc(k)}</span><span class="bar-track"><span class="bar-fill f-teal" style="width:${Math.round(v/maxM*100)}%"></span></span><span class="bn">${v}</span></div>`).join('');
+  body.innerHTML=`
+    <div class="stat-block"><div class="stat-total"><span class="big-num">${n}</span><span class="lbl">retour${n>1?'s':''} partagé${n>1?'s':''} par vos collègues</span></div></div>
+    <div class="stat-block"><h3>🌡️ Répartition des avis</h3>${avRow('positif','f-pos','👍','Positif')}${avRow('mitige','f-mid','😐','Mitigé')}${avRow('negatif','f-neg','👎','Négatif')}</div>
+    <div class="stat-block"><h3>🛠️ Outils les plus cités</h3>${oRows}</div>
+    <div class="stat-block"><h3>📚 Matières les plus actives</h3>${mRows}</div>`;
 }
 
 /* ===== Toast ===== */
@@ -406,7 +480,10 @@ function render(){
     if(t.vigilance)html+=`<div class="vigilance"><span>⚠️</span><span>${esc(t.vigilance)}</span></div>`;
     if(cap)html+=`<div class="cap-wrap"><a href="${esc(cap)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="${esc(cap)}" alt="Capture d'écran" onerror="this.closest('.cap-wrap').style.display='none'"></a></div>`;
     if(lien)html+=`<a class="link-chip" href="${esc(lien)}" target="_blank" rel="noopener noreferrer">🔗 Voir la ressource</a>`;
-    html+=`<div class="date">🕓 ${esc(relDate(t.timestamp))}</div>`;
+    const id=String(t.timestamp||"");const nLikes=parseInt(t.utiles)||0;const liked=likedSet().has(id);
+    html+=`<div class="card-foot"><span class="date">🕓 ${esc(relDate(t.timestamp))}</span>`+
+      (id?`<button class="like-btn${liked?' liked':''}" data-like="${esc(id)}"${liked?' disabled':''}>👍 Utile <span class="like-n">${nLikes}</span></button>`:"")+
+      `</div>`;
     el.innerHTML=html;cards.appendChild(el);
   });
   updateHomeStat();
@@ -445,6 +522,19 @@ $('form').addEventListener('submit',async e=>{
     location.hash='consulter';
     await load(); // récupère l'entrée + lien Drive de la capture
   }catch(err){console.error(err);flash.textContent="❌ L'envoi a échoué. Vérifiez votre connexion et réessayez.";flash.className='flash err';btn.disabled=false;btn.textContent="Partager mon retour";}
+});
+
+/* ===== Bouton "Utile" ===== */
+function likedSet(){try{return new Set(JSON.parse(localStorage.getItem('ria_likes')||'[]'));}catch(e){return new Set();}}
+function markLiked(id){const s=likedSet();s.add(id);try{localStorage.setItem('ria_likes',JSON.stringify([...s]));}catch(e){}}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.like-btn');if(!b)return;
+  const id=b.dataset.like;if(!id||likedSet().has(id))return;
+  markLiked(id);b.classList.add('liked');b.disabled=true;
+  const span=b.querySelector('.like-n');const newN=(parseInt(span.textContent)||0)+1;span.textContent=newN;
+  const t=allT.find(x=>String(x.timestamp)===id);if(t)t.utiles=newN;
+  if(DEMO_MODE||!APPS_SCRIPT_URL)return;
+  try{await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'like',id})});}catch(err){console.error(err);}
 });
 
 /* ===== Filtres ===== */
