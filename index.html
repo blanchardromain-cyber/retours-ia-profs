@@ -5,224 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Retours d'expérience IA — Salle des professeurs</title>
 <style>
-  /* ===== Configuration ===== */
+  /* ===== Palette & tokens ===== */
   :root{
     --accent:#4A90D9;
-    --accent-dark:#357ABD;
+    --accent-dark:#2f6fb0;
     --accent-soft:#eaf3fb;
-    --bg:#f5f6f8;
+    --ink:#1f2530;
+    --text:#363c47;
+    --muted:#717a89;
+    --bg:#eef1f6;
     --card:#ffffff;
-    --text:#2c3038;
-    --muted:#6b7280;
-    --border:#e2e5ea;
-    --ok:#2e9e5b;
-    --mid:#d59321;
-    --bad:#d0584e;
-    --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
-    --radius:14px;
+    --border:#e4e8ef;
+    --teal:#0f9e8e;
+    --teal-soft:#e3f6f3;
+    --violet:#7b5bd6;
+    --violet-soft:#efeafb;
+    --ok:#2e9e5b;       --ok-soft:#e8f6ee;
+    --mid:#c98a16;      --mid-soft:#fdf3df;
+    --bad:#d0584e;      --bad-soft:#fcebe9;
+    --shadow-sm:0 1px 2px rgba(20,30,50,.06);
+    --shadow:0 6px 22px -8px rgba(20,30,50,.18),0 2px 6px rgba(20,30,50,.05);
+    --radius:18px;
+    --radius-sm:11px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1100px 460px at 75% -120px, #dce9fb 0%, rgba(220,233,251,0) 70%),
+      var(--bg);
     color:var(--text);
-    line-height:1.5;
+    line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+  .wrap{max-width:1040px;margin:0 auto;padding:26px 18px 70px}
 
   /* ===== En-tête ===== */
-  header.page{
-    text-align:center;
-    padding:18px 0 8px;
+  header.page{text-align:center;padding:22px 0 6px}
+  header.page .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--accent-soft);color:var(--accent-dark);
+    font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:6px 13px;border-radius:999px;margin-bottom:14px;
   }
   header.page h1{
-    font-size:1.7rem;
-    margin:0 0 6px;
-    letter-spacing:-.02em;
+    font-size:2rem;margin:0 0 8px;letter-spacing:-.025em;color:var(--ink);
+    background:linear-gradient(90deg,var(--ink),var(--accent-dark));
+    -webkit-background-clip:text;background-clip:text;
   }
-  header.page p.sub{
-    color:var(--muted);
-    margin:0;
-    font-size:1rem;
-  }
+  header.page p.sub{color:var(--muted);margin:0 auto;font-size:1.04rem;max-width:620px}
 
   /* ===== Bannière démo ===== */
   .demo-banner{
-    display:none;
-    background:#fff7e6;
-    border:1px solid #f0d79b;
-    color:#8a5d00;
-    padding:10px 16px;
-    border-radius:10px;
-    font-size:.9rem;
-    margin:18px 0 0;
-    text-align:center;
+    display:none;background:var(--mid-soft);border:1px solid #f0d79b;color:#8a5d00;
+    padding:11px 16px;border-radius:var(--radius-sm);font-size:.9rem;margin:18px 0 0;text-align:center;
   }
   .demo-banner.show{display:block}
 
-  /* ===== Carte formulaire ===== */
+  /* ===== Panneaux ===== */
   .panel{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    padding:22px;
-    margin-top:22px;
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;margin-top:24px;
   }
-  .panel h2{
-    margin:0 0 16px;
-    font-size:1.15rem;
+  .panel-head{display:flex;align-items:center;gap:11px;margin:0 0 4px}
+  .panel-head .ic{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--accent-soft);font-size:1.2rem;flex:none;
   }
-  .field{margin-bottom:15px}
-  .field label{
-    display:block;
-    font-weight:600;
-    font-size:.88rem;
-    margin-bottom:6px;
+  .panel-head h2{margin:0;font-size:1.2rem;color:var(--ink)}
+  .rgpd{
+    display:flex;gap:9px;align-items:flex-start;
+    background:#f6f8fb;border:1px dashed #cfd8e6;border-radius:var(--radius-sm);
+    padding:10px 13px;margin:14px 0 20px;font-size:.84rem;color:var(--muted);
   }
-  .field .hint{font-weight:400;color:var(--muted);font-size:.82rem}
-  input[type=text],select,textarea{
-    width:100%;
-    font:inherit;
-    color:var(--text);
-    padding:10px 12px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:#fff;
+  .rgpd b{color:var(--text)}
+
+  /* ===== Formulaire ===== */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .field{margin-bottom:15px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{display:block;font-weight:600;font-size:.86rem;margin-bottom:6px;color:var(--ink)}
+  .field .hint{font-weight:400;color:var(--muted);font-size:.8rem}
+  input[type=text],input[type=url],select,textarea{
+    width:100%;font:inherit;color:var(--text);padding:11px 13px;
+    border:1.5px solid var(--border);border-radius:var(--radius-sm);background:#fff;
     transition:border-color .15s,box-shadow .15s;
   }
-  input[type=text]:focus,select:focus,textarea:focus{
-    outline:none;
-    border-color:var(--accent);
-    box-shadow:0 0 0 3px var(--accent-soft);
+  input::placeholder,textarea::placeholder{color:#aab2c0}
+  input[type=text]:focus,input[type=url]:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3.5px var(--accent-soft);
   }
-  textarea{resize:vertical;min-height:90px}
-  .charcount{font-size:.78rem;color:var(--muted);text-align:right;margin-top:4px}
-
-  .row{display:flex;gap:14px;flex-wrap:wrap}
-  .row .field{flex:1;min-width:200px}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23717a89' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;cursor:pointer}
+  textarea{resize:vertical;min-height:92px}
+  .charcount{font-size:.76rem;color:var(--muted);text-align:right;margin-top:4px}
 
   /* ===== Avis radios illustrés ===== */
-  .avis-group{display:flex;gap:10px;flex-wrap:wrap}
+  .avis-group{display:flex;gap:11px;flex-wrap:wrap}
   .avis-group input{position:absolute;opacity:0;pointer-events:none}
   .avis-opt{
-    flex:1;
-    min-width:90px;
-    border:1.5px solid var(--border);
-    border-radius:11px;
-    padding:12px 8px;
-    text-align:center;
-    cursor:pointer;
-    transition:all .15s;
-    user-select:none;
+    flex:1;min-width:96px;border:1.5px solid var(--border);border-radius:var(--radius-sm);
+    padding:13px 8px;text-align:center;cursor:pointer;transition:all .15s;user-select:none;background:#fff;
   }
-  .avis-opt .emoji{font-size:1.7rem;display:block;line-height:1}
-  .avis-opt .lbl{font-size:.85rem;font-weight:600;margin-top:5px;display:block}
-  .avis-opt:hover{border-color:var(--accent)}
-  input:checked + .avis-opt{
-    border-color:var(--accent);
-    background:var(--accent-soft);
-    box-shadow:0 0 0 1px var(--accent);
+  .avis-opt .emoji{font-size:1.8rem;display:block;line-height:1}
+  .avis-opt .lbl{font-size:.84rem;font-weight:600;margin-top:6px;display:block;color:var(--text)}
+  .avis-opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+  input[value=positif]:checked + .avis-opt{border-color:var(--ok);background:var(--ok-soft)}
+  input[value=mitige]:checked + .avis-opt{border-color:var(--mid);background:var(--mid-soft)}
+  input[value=negatif]:checked + .avis-opt{border-color:var(--bad);background:var(--bad-soft)}
+  input:focus-visible + .avis-opt{box-shadow:0 0 0 3.5px var(--accent-soft)}
+
+  /* ===== Zone capture ===== */
+  .dropzone{
+    border:1.5px dashed #c4cedd;border-radius:var(--radius-sm);padding:16px;text-align:center;
+    cursor:pointer;color:var(--muted);font-size:.9rem;transition:all .15s;background:#fbfcfe;
   }
-  input:focus-visible + .avis-opt{box-shadow:0 0 0 3px var(--accent-soft)}
+  .dropzone:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+  .dropzone .dz-ic{font-size:1.5rem;display:block;margin-bottom:4px}
+  .dropzone input{display:none}
+  .preview{margin-top:10px;display:none;position:relative}
+  .preview.show{display:inline-block}
+  .preview img{max-height:130px;max-width:100%;border-radius:10px;border:1px solid var(--border);display:block}
+  .preview .rm{
+    position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;border:none;
+    background:var(--bad);color:#fff;font-size:.9rem;cursor:pointer;line-height:24px;box-shadow:var(--shadow-sm);
+  }
 
   /* ===== Bouton ===== */
   .btn{
-    background:var(--accent);
-    color:#fff;
-    border:none;
-    font:inherit;
-    font-weight:600;
-    padding:12px 22px;
-    border-radius:10px;
-    cursor:pointer;
-    transition:background .15s,transform .05s;
+    background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:#fff;border:none;font:inherit;
+    font-weight:600;font-size:1rem;padding:13px 26px;border-radius:var(--radius-sm);cursor:pointer;
+    transition:filter .15s,transform .05s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(74,144,217,.7);
   }
-  .btn:hover{background:var(--accent-dark)}
+  .btn:hover{filter:brightness(1.05)}
   .btn:active{transform:translateY(1px)}
-  .btn:disabled{opacity:.55;cursor:default}
+  .btn:disabled{opacity:.55;cursor:default;box-shadow:none}
 
-  /* ===== Message confirmation ===== */
-  .flash{
-    display:none;
-    margin-top:14px;
-    padding:11px 14px;
-    border-radius:9px;
-    font-size:.9rem;
-  }
-  .flash.ok{display:block;background:#e8f6ee;border:1px solid #bfe6cd;color:#1f7a44}
-  .flash.err{display:block;background:#fdecea;border:1px solid #f3c4bf;color:#a8362c}
+  .flash{display:none;margin-top:15px;padding:12px 15px;border-radius:var(--radius-sm);font-size:.92rem}
+  .flash.ok{display:block;background:var(--ok-soft);border:1px solid #bfe6cd;color:#1f7a44}
+  .flash.err{display:block;background:var(--bad-soft);border:1px solid #f3c4bf;color:#a8362c}
 
-  /* ===== Filtres + compteur ===== */
+  /* ===== Barre d'outils / filtres ===== */
   .toolbar{
-    display:flex;
-    align-items:flex-end;
-    gap:14px;
-    flex-wrap:wrap;
-    margin:30px 0 4px;
+    display:flex;align-items:flex-end;gap:13px;flex-wrap:wrap;margin:32px 4px 4px;
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:16px 18px;
   }
-  .toolbar .field{margin:0}
-  .toolbar .field select{min-width:160px}
+  .toolbar .field{margin:0;flex:1;min-width:150px}
+  .toolbar .field.search{flex:2;min-width:200px}
   .count{
-    margin-left:auto;
-    color:var(--muted);
-    font-size:.9rem;
-    padding-bottom:10px;
+    margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);
+    color:var(--accent-dark);font-size:.88rem;font-weight:600;padding:9px 15px;border-radius:999px;white-space:nowrap;
   }
-  .count b{color:var(--text)}
 
   /* ===== Cartes témoignages ===== */
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-    gap:16px;
-    margin-top:14px;
-  }
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
   .tcard{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    padding:18px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:20px;display:flex;flex-direction:column;gap:11px;position:relative;overflow:hidden;
+    border-left:5px solid var(--accent);transition:transform .18s,box-shadow .18s;
+    animation:rise .35s ease both;
   }
+  .tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .tcard.a-positif{border-left-color:var(--ok)}
+  .tcard.a-mitige{border-left-color:var(--mid)}
+  .tcard.a-negatif{border-left-color:var(--bad)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .tcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .tcard .who{font-weight:700;font-size:1rem}
-  .tcard .avis-badge{font-size:1.5rem;line-height:1}
+  .tcard .who{font-weight:700;font-size:1.05rem;color:var(--ink)}
+  .tcard .avis-badge{font-size:1.55rem;line-height:1}
   .tcard .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{
-    font-size:.76rem;
-    padding:3px 9px;
-    border-radius:20px;
-    font-weight:600;
-  }
+  .tag{font-size:.74rem;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
   .tag.matiere{background:var(--accent-soft);color:var(--accent-dark)}
-  .tag.outil{background:#f0f1f4;color:#4b5563}
-  .tcard .usage{font-size:.93rem;color:#3a3f48}
-  .tcard .date{font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:4px}
-
-  .empty{
-    text-align:center;
-    color:var(--muted);
-    padding:40px 20px;
-    font-size:.95rem;
+  .tag.niveau{background:var(--teal-soft);color:var(--teal)}
+  .tag.contexte{background:var(--violet-soft);color:var(--violet)}
+  .tag.outil{background:#eef0f4;color:#566173}
+  .tcard .usage{font-size:.95rem;color:#374050}
+  .tcard .vigilance{
+    display:flex;gap:8px;align-items:flex-start;background:var(--mid-soft);border:1px solid #f0d79b;
+    border-radius:10px;padding:9px 11px;font-size:.85rem;color:#7a5400;
   }
-  .loading{text-align:center;color:var(--muted);padding:30px}
-
-  footer.page{
-    text-align:center;
-    margin-top:40px;
-    color:var(--muted);
-    font-size:.8rem;
+  .tcard .cap-wrap{margin-top:2px}
+  .tcard .cap-wrap img{
+    width:100%;max-height:190px;object-fit:cover;border-radius:10px;border:1px solid var(--border);
+    cursor:zoom-in;transition:opacity .15s;
   }
+  .tcard .cap-wrap img:hover{opacity:.9}
+  .tcard .link-chip{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:.85rem;font-weight:600;
+    color:var(--accent-dark);background:var(--accent-soft);border:1px solid #cfe2f6;
+    padding:7px 13px;border-radius:999px;text-decoration:none;transition:background .15s;
+  }
+  .tcard .link-chip:hover{background:#dcecfa}
+  .tcard .date{font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:5px;display:flex;align-items:center;gap:6px}
 
-  @media (max-width:520px){
-    header.page h1{font-size:1.4rem}
-    .toolbar .count{margin-left:0;width:100%}
+  .empty,.loading{
+    grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;font-size:.96rem;
+    background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);
+  }
+  .spinner{
+    width:26px;height:26px;border:3px solid var(--accent-soft);border-top-color:var(--accent);
+    border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  footer.page{text-align:center;margin-top:44px;color:var(--muted);font-size:.82rem}
+
+  @media (max-width:640px){
+    header.page h1{font-size:1.55rem}
+    .grid{grid-template-columns:1fr}
+    .panel{padding:20px}
+    .count{margin-left:0;width:100%;justify-content:center}
   }
 </style>
 </head>
@@ -230,7 +224,8 @@
 <div class="wrap">
 
   <header class="page">
-    <h1>💬 Retours d'expérience IA</h1>
+    <span class="badge">💬 Espace enseignants</span>
+    <h1>Retours d'expérience IA</h1>
     <p class="sub">Partagez vos usages de l'intelligence artificielle en classe — et découvrez ceux de vos collègues.</p>
   </header>
 
@@ -240,51 +235,72 @@
 
   <!-- ===== Formulaire ===== -->
   <section class="panel">
-    <h2>Déposer un témoignage</h2>
-    <form id="form" autocomplete="off">
+    <div class="panel-head">
+      <span class="ic">✍️</span>
+      <h2>Déposer un témoignage</h2>
+    </div>
+    <div class="rgpd">
+      <span>🔒</span>
+      <span><b>Confidentialité :</b> ne mentionnez aucune donnée personnelle d'élève (nom, photo identifiable, copie nominative…). Les captures doivent être anonymisées.</span>
+    </div>
 
-      <div class="row">
+    <form id="form" autocomplete="off">
+      <div class="grid">
         <div class="field">
-          <label for="prenom">Prénom + initiale du nom <span class="hint">(ex. : Marie D.)</span></label>
+          <label for="prenom">Prénom + initiale <span class="hint">(ex. : Marie D.)</span></label>
           <input type="text" id="prenom" name="prenom" maxlength="40" required placeholder="Marie D.">
         </div>
         <div class="field">
           <label for="matiere">Matière enseignée</label>
-          <select id="matiere" name="matiere" required>
-            <option value="" disabled selected>Choisir…</option>
-          </select>
+          <select id="matiere" name="matiere" required><option value="" disabled selected>Choisir…</option></select>
+        </div>
+        <div class="field">
+          <label for="niveau">Niveau / classe</label>
+          <select id="niveau" name="niveau" required><option value="" disabled selected>Choisir…</option></select>
+        </div>
+        <div class="field">
+          <label for="contexte">Contexte d'usage</label>
+          <select id="contexte" name="contexte" required><option value="" disabled selected>Choisir…</option></select>
+        </div>
+        <div class="field full">
+          <label for="outil">Outil IA utilisé <span class="hint">(ex. : ChatGPT, Claude, Canva IA…)</span></label>
+          <input type="text" id="outil" name="outil" maxlength="60" required placeholder="ChatGPT, Claude, Canva IA…">
+        </div>
+        <div class="field full">
+          <label for="usage">Usage décrit</label>
+          <textarea id="usage" name="usage" maxlength="300" required placeholder="Décrivez comment vous avez utilisé cet outil, dans quel cadre, avec quels résultats…"></textarea>
+          <div class="charcount"><span id="cc">0</span> / 300</div>
+        </div>
+        <div class="field full">
+          <label for="vigilance">Point de vigilance / conseil <span class="hint">(facultatif — RGPD, esprit critique, droits d'auteur…)</span></label>
+          <textarea id="vigilance" name="vigilance" maxlength="200" placeholder="Un conseil ou un risque à signaler aux collègues ?"></textarea>
+          <div class="charcount"><span id="cv">0</span> / 200</div>
+        </div>
+        <div class="field full">
+          <label for="lien">Lien vers une ressource <span class="hint">(facultatif — sera cliquable)</span></label>
+          <input type="url" id="lien" name="lien" maxlength="300" placeholder="https://…">
+        </div>
+        <div class="field full">
+          <label>Capture d'écran <span class="hint">(facultatif — image anonymisée)</span></label>
+          <label class="dropzone" id="dropzone">
+            <span class="dz-ic">🖼️</span>
+            <span id="dzText">Cliquez pour choisir une image (JPG, PNG…)</span>
+            <input type="file" id="capture" accept="image/*">
+          </label>
+          <div class="preview" id="preview">
+            <button type="button" class="rm" id="rmImg" title="Retirer">✕</button>
+            <img id="previewImg" alt="Aperçu">
+          </div>
+        </div>
+        <div class="field full">
+          <label>Avis global</label>
+          <div class="avis-group">
+            <label><input type="radio" name="avis" value="positif" required><span class="avis-opt"><span class="emoji">👍</span><span class="lbl">Positif</span></span></label>
+            <label><input type="radio" name="avis" value="mitige"><span class="avis-opt"><span class="emoji">😐</span><span class="lbl">Mitigé</span></span></label>
+            <label><input type="radio" name="avis" value="negatif"><span class="avis-opt"><span class="emoji">👎</span><span class="lbl">Négatif</span></span></label>
+          </div>
         </div>
       </div>
-
-      <div class="field">
-        <label for="outil">Outil IA utilisé <span class="hint">(ex. : ChatGPT, Claude, Canva IA…)</span></label>
-        <input type="text" id="outil" name="outil" maxlength="60" required placeholder="ChatGPT, Claude, Canva IA…">
-      </div>
-
-      <div class="field">
-        <label for="usage">Usage décrit</label>
-        <textarea id="usage" name="usage" maxlength="300" required placeholder="Décrivez comment vous avez utilisé cet outil, dans quel cadre, avec quels résultats…"></textarea>
-        <div class="charcount"><span id="cc">0</span> / 300</div>
-      </div>
-
-      <div class="field">
-        <label>Avis global</label>
-        <div class="avis-group">
-          <label>
-            <input type="radio" name="avis" value="positif" required>
-            <span class="avis-opt"><span class="emoji">👍</span><span class="lbl">Positif</span></span>
-          </label>
-          <label>
-            <input type="radio" name="avis" value="mitige">
-            <span class="avis-opt"><span class="emoji">😐</span><span class="lbl">Mitigé</span></span>
-          </label>
-          <label>
-            <input type="radio" name="avis" value="negatif">
-            <span class="avis-opt"><span class="emoji">👎</span><span class="lbl">Négatif</span></span>
-          </label>
-        </div>
-      </div>
-
       <button type="submit" class="btn" id="submitBtn">Partager mon retour</button>
       <div id="flash" class="flash"></div>
     </form>
@@ -292,25 +308,39 @@
 
   <!-- ===== Filtres ===== -->
   <div class="toolbar">
-    <div class="field">
-      <label for="fMatiere">Filtrer par matière</label>
-      <select id="fMatiere"><option value="">Toutes les matières</option></select>
+    <div class="field search">
+      <label for="fSearch">Rechercher</label>
+      <input type="text" id="fSearch" placeholder="Mot-clé, outil, matière…">
     </div>
     <div class="field">
-      <label for="fAvis">Filtrer par avis</label>
+      <label for="fMatiere">Matière</label>
+      <select id="fMatiere"><option value="">Toutes</option></select>
+    </div>
+    <div class="field">
+      <label for="fNiveau">Niveau</label>
+      <select id="fNiveau"><option value="">Tous</option></select>
+    </div>
+    <div class="field">
+      <label for="fAvis">Avis</label>
       <select id="fAvis">
-        <option value="">Tous les avis</option>
+        <option value="">Tous</option>
         <option value="positif">👍 Positif</option>
         <option value="mitige">😐 Mitigé</option>
         <option value="negatif">👎 Négatif</option>
       </select>
     </div>
+    <div class="field">
+      <label for="fSort">Trier</label>
+      <select id="fSort">
+        <option value="recent">Plus récents</option>
+        <option value="ancien">Plus anciens</option>
+      </select>
+    </div>
     <div class="count" id="count">—</div>
   </div>
 
-  <!-- ===== Cartes ===== -->
   <div id="cards" class="cards"></div>
-  <div id="status" class="loading">Chargement des témoignages…</div>
+  <div id="status" class="loading"><div class="spinner"></div>Chargement des témoignages…</div>
 
   <footer class="page">
     Espace de partage entre enseignants — aucun compte requis. Merci de rester bienveillant·e et concret·ète.
@@ -321,272 +351,217 @@
 <script>
 /* ============================================================
    CONFIGURATION
-   Collez ici l'URL de votre application web Google Apps Script
-   (déployée en "Application web", accès "Tout le monde").
-   Laissez vide pour activer le mode démonstration.
+   URL de l'application web Google Apps Script (…/exec).
+   Vide => mode démonstration.
    ============================================================ */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyls4iDu2ygQym2f2FcAfIUspsl28Fpp3TRgbfRmbAE1F3frQphEc7VKBRIZOs1Kwak/exec";
 
-/* ===== Données de référence ===== */
-const MATIERES = ["Français","Maths","Histoire-Géo","SVT","Sciences Physiques",
-  "Technologie","EPS","Arts plastiques","Musique","Anglais","Espagnol",
-  "Allemand","Documentation","Vie scolaire","Autre"];
+/* ===== Référentiels ===== */
+const MATIERES = ["Français","Maths","Histoire-Géo","SVT","Sciences Physiques","Technologie","EPS",
+  "Arts plastiques","Musique","Anglais","Espagnol","Allemand","Documentation","Vie scolaire","Autre"];
+const NIVEAUX = ["6e","5e","4e","3e","Tous niveaux"];
+const CONTEXTES = ["Préparation de cours","En classe avec élèves","Évaluation","Différenciation","Tâches administratives"];
+const AVIS = {positif:{emoji:"👍",label:"Positif"},mitige:{emoji:"😐",label:"Mitigé"},negatif:{emoji:"👎",label:"Négatif"}};
 
-const AVIS = {
-  positif:{emoji:"👍",label:"Positif"},
-  mitige :{emoji:"😐",label:"Mitigé"},
-  negatif:{emoji:"👎",label:"Négatif"}
-};
-
-/* ===== Témoignages fictifs (mode démo) ===== */
 const DEMO_DATA = [
-  {timestamp:"2026-06-12T09:30:00Z", prenom_initiale:"Marie D.", matiere:"Français",
-   outil:"ChatGPT", avis:"positif",
-   usage:"Génération de textes à corriger pour travailler l'esprit critique des 4e : les élèves repèrent les erreurs factuelles et stylistiques produites par l'IA."},
-  {timestamp:"2026-06-10T14:05:00Z", prenom_initiale:"Karim B.", matiere:"Technologie",
-   outil:"Claude", avis:"positif",
-   usage:"Aide à la rédaction d'algorigrammes et explications pas à pas pour la programmation. Gain de temps réel en préparation de séquences."},
-  {timestamp:"2026-06-08T17:40:00Z", prenom_initiale:"Sophie L.", matiere:"Arts plastiques",
-   outil:"Canva IA", avis:"mitige",
-   usage:"Création d'images d'illustration. Pratique mais soulève des questions de droits d'auteur et d'originalité avec les élèves, à encadrer."}
+  {timestamp:"2026-06-12T09:30:00Z",prenom_initiale:"Marie D.",matiere:"Français",niveau:"4e",contexte:"En classe avec élèves",
+   outil:"ChatGPT",avis:"positif",vigilance:"Toujours faire vérifier les sources par les élèves.",
+   usage:"Génération de textes à corriger pour travailler l'esprit critique : les élèves repèrent les erreurs factuelles et stylistiques produites par l'IA."},
+  {timestamp:"2026-06-10T14:05:00Z",prenom_initiale:"Karim B.",matiere:"Technologie",niveau:"5e",contexte:"Préparation de cours",
+   outil:"Claude",avis:"positif",vigilance:"",
+   usage:"Aide à la rédaction d'algorigrammes et explications pas à pas. Gain de temps réel en préparation de séquences."},
+  {timestamp:"2026-06-08T17:40:00Z",prenom_initiale:"Sophie L.",matiere:"Arts plastiques",niveau:"Tous niveaux",contexte:"Différenciation",
+   outil:"Canva IA",avis:"mitige",vigilance:"Attention aux droits d'auteur et à l'originalité.",
+   usage:"Création d'images d'illustration. Pratique mais soulève des questions à encadrer avec les élèves."}
 ];
 
-/* ===== État ===== */
-let DEMO_MODE = false;
-let allTestimonials = [];
+let DEMO_MODE=false, allT=[], pendingImage=null;
 
-/* ===== Initialisation des listes déroulantes ===== */
+/* ===== Helpers ===== */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function cleanUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
+function fmtDate(ts){const d=new Date(ts);if(isNaN(d))return"";return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}
+function relDate(ts){const d=new Date(ts);if(isNaN(d))return"";const diff=(Date.now()-d)/86400000;
+  if(diff<1)return"aujourd'hui";if(diff<2)return"hier";if(diff<7)return"il y a "+Math.floor(diff)+" jours";return fmtDate(ts);}
+
+function fillSelect(el,arr){arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});}
 function initSelects(){
-  const matSel = document.getElementById('matiere');
-  const fMat   = document.getElementById('fMatiere');
-  MATIERES.forEach(m=>{
-    const o1=document.createElement('option'); o1.value=m; o1.textContent=m; matSel.appendChild(o1);
-    const o2=document.createElement('option'); o2.value=m; o2.textContent=m; fMat.appendChild(o2);
+  fillSelect(document.getElementById('matiere'),MATIERES);
+  fillSelect(document.getElementById('fMatiere'),MATIERES);
+  fillSelect(document.getElementById('niveau'),NIVEAUX);
+  fillSelect(document.getElementById('fNiveau'),NIVEAUX);
+  fillSelect(document.getElementById('contexte'),CONTEXTES);
+}
+
+/* ===== Compteurs caractères ===== */
+document.getElementById('usage').addEventListener('input',e=>document.getElementById('cc').textContent=e.target.value.length);
+document.getElementById('vigilance').addEventListener('input',e=>document.getElementById('cv').textContent=e.target.value.length);
+
+/* ===== Capture : compression côté navigateur ===== */
+function compressImage(file,maxDim=1000,quality=0.72){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>=h&&w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;}
+        else if(h>w&&h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        const dataUrl=c.toDataURL('image/jpeg',quality);
+        resolve({dataUrl,base64:dataUrl.split(',')[1],mime:'image/jpeg',name:(file.name||'capture').replace(/\.[^.]+$/,'')+'.jpg'});
+      };
+      img.onerror=reject;img.src=e.target.result;
+    };
+    reader.onerror=reject;reader.readAsDataURL(file);
   });
 }
-
-/* ===== Compteur de caractères ===== */
-document.getElementById('usage').addEventListener('input', e=>{
-  document.getElementById('cc').textContent = e.target.value.length;
+document.getElementById('capture').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){alert("Veuillez choisir un fichier image.");e.target.value="";return;}
+  if(file.size>10*1024*1024){alert("Image trop lourde (max 10 Mo).");e.target.value="";return;}
+  document.getElementById('dzText').textContent="Compression…";
+  try{
+    pendingImage=await compressImage(file);
+    document.getElementById('previewImg').src=pendingImage.dataUrl;
+    document.getElementById('preview').classList.add('show');
+    document.getElementById('dzText').textContent="Changer d'image";
+  }catch(err){console.error(err);alert("Impossible de traiter cette image.");e.target.value="";document.getElementById('dzText').textContent="Cliquez pour choisir une image (JPG, PNG…)";}
+});
+document.getElementById('rmImg').addEventListener('click',()=>{
+  pendingImage=null;document.getElementById('capture').value="";
+  document.getElementById('preview').classList.remove('show');
+  document.getElementById('dzText').textContent="Cliquez pour choisir une image (JPG, PNG…)";
 });
 
-/* ===== Échappement HTML (sécurité affichage) ===== */
-function esc(s){
-  return String(s==null?"":s)
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-}
-
-/* ===== Formatage de date ===== */
-function fmtDate(ts){
-  const d = new Date(ts);
-  if(isNaN(d)) return "";
-  return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-}
-
-/* ===== Rendu des cartes ===== */
+/* ===== Rendu ===== */
 function render(){
-  const fMat  = document.getElementById('fMatiere').value;
-  const fAvis = document.getElementById('fAvis').value;
-  const cards = document.getElementById('cards');
+  const fMat=document.getElementById('fMatiere').value;
+  const fNiv=document.getElementById('fNiveau').value;
+  const fAvis=document.getElementById('fAvis').value;
+  const q=document.getElementById('fSearch').value.trim().toLowerCase();
+  const sort=document.getElementById('fSort').value;
+  const cards=document.getElementById('cards');
 
-  let list = allTestimonials.slice().sort((a,b)=> new Date(b.timestamp) - new Date(a.timestamp));
-  if(fMat)  list = list.filter(t=>t.matiere===fMat);
-  if(fAvis) list = list.filter(t=>t.avis===fAvis);
+  let list=allT.slice().sort((a,b)=>{const d=new Date(b.timestamp)-new Date(a.timestamp);return sort==='ancien'?-d:d;});
+  if(fMat)list=list.filter(t=>t.matiere===fMat);
+  if(fNiv)list=list.filter(t=>t.niveau===fNiv);
+  if(fAvis)list=list.filter(t=>t.avis===fAvis);
+  if(q)list=list.filter(t=>[t.prenom_initiale,t.matiere,t.niveau,t.contexte,t.outil,t.usage,t.vigilance]
+      .map(x=>String(x||"").toLowerCase()).join(" ").includes(q));
 
-  document.getElementById('count').innerHTML =
-    `<b>${list.length}</b> témoignage${list.length>1?'s':''} affiché${list.length>1?'s':''}`;
+  document.getElementById('count').innerHTML=`📋 <b>${list.length}</b>&nbsp;témoignage${list.length>1?'s':''}`;
 
-  cards.innerHTML = "";
-  if(list.length===0){
-    cards.innerHTML = `<div class="empty">Aucun témoignage ne correspond à ces filtres pour l'instant.</div>`;
-    return;
-  }
+  cards.innerHTML="";
+  if(list.length===0){cards.innerHTML=`<div class="empty">Aucun témoignage ne correspond à cette recherche pour l'instant.</div>`;return;}
+
   list.forEach(t=>{
-    const a = AVIS[t.avis] || {emoji:"❓",label:t.avis||""};
-    const el = document.createElement('div');
-    el.className='tcard';
-    el.innerHTML = `
+    const a=AVIS[t.avis]||{emoji:"❓",label:t.avis||""};
+    const lien=cleanUrl(t.lien);
+    const cap=cleanUrl(t.capture);
+    const el=document.createElement('div');
+    el.className='tcard a-'+(t.avis||'');
+    let html=`
       <div class="top">
         <span class="who">${esc(t.prenom_initiale)}</span>
         <span class="avis-badge" title="${esc(a.label)}">${a.emoji}</span>
       </div>
       <div class="tags">
         <span class="tag matiere">${esc(t.matiere)}</span>
+        ${t.niveau?`<span class="tag niveau">${esc(t.niveau)}</span>`:""}
+        ${t.contexte?`<span class="tag contexte">${esc(t.contexte)}</span>`:""}
         <span class="tag outil">${esc(t.outil)}</span>
       </div>
-      <div class="usage">${esc(t.usage)}</div>
-      <div class="date">${esc(fmtDate(t.timestamp))}</div>`;
+      <div class="usage">${esc(t.usage)}</div>`;
+    if(t.vigilance)html+=`<div class="vigilance"><span>⚠️</span><span>${esc(t.vigilance)}</span></div>`;
+    if(cap)html+=`<div class="cap-wrap"><a href="${esc(cap)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="${esc(cap)}" alt="Capture d'écran" onerror="this.closest('.cap-wrap').style.display='none'"></a></div>`;
+    if(lien)html+=`<a class="link-chip" href="${esc(lien)}" target="_blank" rel="noopener noreferrer">🔗 Voir la ressource</a>`;
+    html+=`<div class="date">🕓 ${esc(relDate(t.timestamp))}</div>`;
+    el.innerHTML=html;
     cards.appendChild(el);
   });
 }
 
-/* ===== Chargement des témoignages ===== */
+/* ===== Chargement ===== */
 async function load(){
-  const status = document.getElementById('status');
+  const status=document.getElementById('status');
   if(!APPS_SCRIPT_URL){
-    DEMO_MODE = true;
-    document.getElementById('demoBanner').classList.add('show');
-    allTestimonials = DEMO_DATA.slice();
-    status.style.display='none';
-    render();
-    return;
+    DEMO_MODE=true;document.getElementById('demoBanner').classList.add('show');
+    allT=DEMO_DATA.slice();status.style.display='none';render();return;
   }
   try{
-    const res = await fetch(APPS_SCRIPT_URL, {method:'GET'});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const data = await res.json();
-    allTestimonials = Array.isArray(data) ? data : (data.testimonials||data.data||[]);
-    status.style.display='none';
-    render();
-  }catch(err){
-    status.innerHTML = "⚠️ Impossible de charger les témoignages pour le moment.";
-    console.error(err);
-  }
+    const res=await fetch(APPS_SCRIPT_URL,{method:'GET'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    allT=Array.isArray(data)?data:(data.testimonials||data.data||[]);
+    status.style.display='none';render();
+  }catch(err){status.innerHTML="⚠️ Impossible de charger les témoignages pour le moment.";console.error(err);}
 }
 
 /* ===== Soumission ===== */
-document.getElementById('form').addEventListener('submit', async e=>{
+document.getElementById('form').addEventListener('submit',async e=>{
   e.preventDefault();
-  const form = e.target;
-  const flash = document.getElementById('flash');
-  const btn = document.getElementById('submitBtn');
+  const form=e.target,flash=document.getElementById('flash'),btn=document.getElementById('submitBtn');
   flash.className='flash';
+  const entry={
+    timestamp:new Date().toISOString(),
+    prenom_initiale:form.prenom.value.trim(),
+    matiere:form.matiere.value,
+    niveau:form.niveau.value,
+    contexte:form.contexte.value,
+    outil:form.outil.value.trim(),
+    usage:form.usage.value.trim(),
+    vigilance:form.vigilance.value.trim(),
+    lien:cleanUrl(form.lien.value),
+    avis:form.avis.value
+  };
+  btn.disabled=true;btn.textContent="Envoi en cours…";
 
-  const entry = {
-    timestamp: new Date().toISOString(),
-    prenom_initiale: form.prenom.value.trim(),
-    matiere: form.matiere.value,
-    outil: form.outil.value.trim(),
-    usage: form.usage.value.trim(),
-    avis: form.avis.value
+  const resetForm=()=>{
+    form.reset();pendingImage=null;
+    document.getElementById('cc').textContent='0';document.getElementById('cv').textContent='0';
+    document.getElementById('preview').classList.remove('show');
+    document.getElementById('dzText').textContent="Cliquez pour choisir une image (JPG, PNG…)";
+    btn.disabled=false;btn.textContent="Partager mon retour";
   };
 
-  btn.disabled = true;
-  btn.textContent = "Envoi en cours…";
-
-  const finishOk = ()=>{
-    allTestimonials.push(entry);
-    render();
-    flash.textContent = "✅ Merci ! Votre retour a bien été partagé.";
-    flash.className='flash ok';
-    form.reset();
-    document.getElementById('cc').textContent='0';
-    btn.disabled=false;
-    btn.textContent="Partager mon retour";
-  };
-
-  if(DEMO_MODE || !APPS_SCRIPT_URL){
-    finishOk();
-    flash.textContent = "✅ (Mode démo) Votre retour s'affiche mais n'est pas enregistré.";
-    return;
+  if(DEMO_MODE||!APPS_SCRIPT_URL){
+    if(pendingImage)entry.capture=pendingImage.dataUrl;
+    allT.push(entry);render();
+    flash.textContent="✅ (Mode démo) Votre retour s'affiche mais n'est pas enregistré.";flash.className='flash ok';
+    resetForm();return;
   }
 
   try{
-    // Apps Script : on évite le préflight CORS avec text/plain
-    await fetch(APPS_SCRIPT_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify(entry)
-    });
-    finishOk();
+    const payload={...entry};
+    if(pendingImage){payload.capture_base64=pendingImage.base64;payload.capture_mime=pendingImage.mime;payload.capture_name=pendingImage.name;}
+    await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    flash.textContent="✅ Merci ! Votre retour a bien été partagé.";flash.className='flash ok';
+    resetForm();
+    await load(); // rafraîchit depuis le backend (récupère le lien Drive de la capture)
   }catch(err){
     console.error(err);
-    flash.textContent = "❌ L'envoi a échoué. Vérifiez votre connexion et réessayez.";
-    flash.className='flash err';
-    btn.disabled=false;
-    btn.textContent="Partager mon retour";
+    flash.textContent="❌ L'envoi a échoué. Vérifiez votre connexion et réessayez.";flash.className='flash err';
+    btn.disabled=false;btn.textContent="Partager mon retour";
   }
 });
 
 /* ===== Filtres ===== */
-document.getElementById('fMatiere').addEventListener('change', render);
-document.getElementById('fAvis').addEventListener('change', render);
+['fMatiere','fNiveau','fAvis','fSort'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+document.getElementById('fSearch').addEventListener('input',render);
 
 /* ===== Go ===== */
-initSelects();
-load();
+initSelects();load();
 </script>
 
 <!--
 ================================================================================
-  CODE GOOGLE APPS SCRIPT À COLLER DANS L'ÉDITEUR
-================================================================================
-
-  MODE D'EMPLOI
-  -------------
-  1. Créez un Google Sheet. Dans la 1re ligne (ligne d'en-tête), mettez
-     exactement ces 6 colonnes (A à F) :
-        timestamp | prenom_initiale | matiere | outil | usage | avis
-  2. Menu  Extensions > Apps Script.
-  3. Supprimez le contenu par défaut et collez tout le code ci-dessous.
-  4. Remplacez éventuellement SHEET_NAME par le nom de votre onglet.
-  5. Déployer > Nouveau déploiement > type "Application Web".
-        - Exécuter en tant que : Moi
-        - Qui a accès : Tout le monde
-  6. Copiez l'URL fournie (…/exec) et collez-la dans la constante
-     APPS_SCRIPT_URL en haut de ce fichier index.html.
-
-  -------------------------------------------------------------------------------
-  const SHEET_NAME = 'Feuille 1'; // adapter au nom de votre onglet
-  const HEADERS = ['timestamp','prenom_initiale','matiere','outil','usage','avis'];
-
-  function getSheet_() {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sh = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(HEADERS);
-    }
-    return sh;
-  }
-
-  // ---- Lecture : renvoie tous les témoignages en JSON ----
-  function doGet(e) {
-    const sh = getSheet_();
-    const values = sh.getDataRange().getValues();
-    const out = [];
-    for (let i = 1; i < values.length; i++) {
-      const row = values[i];
-      if (!row[0] && !row[1]) continue; // ligne vide
-      out.push({
-        timestamp:       row[0],
-        prenom_initiale: row[1],
-        matiere:         row[2],
-        outil:           row[3],
-        usage:           row[4],
-        avis:            row[5]
-      });
-    }
-    return ContentService
-      .createTextOutput(JSON.stringify(out))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  // ---- Écriture : ajoute un témoignage ----
-  function doPost(e) {
-    try {
-      const data = JSON.parse(e.postData.contents);
-      const sh = getSheet_();
-      const ts = data.timestamp || new Date().toISOString();
-      sh.appendRow([
-        ts,
-        String(data.prenom_initiale || '').slice(0, 40),
-        String(data.matiere || ''),
-        String(data.outil || '').slice(0, 60),
-        String(data.usage || '').slice(0, 300),
-        String(data.avis || '')
-      ]);
-      return ContentService
-        .createTextOutput(JSON.stringify({ ok: true }))
-        .setMimeType(ContentService.MimeType.JSON);
-    } catch (err) {
-      return ContentService
-        .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-  }
-  -------------------------------------------------------------------------------
-
+  CODE GOOGLE APPS SCRIPT — voir le fichier "apps-script-code.gs" (à jour)
+  fourni à côté de ce index.html. À coller dans l'éditeur Apps Script, puis
+  RE-DÉPLOYER une nouvelle version (les colonnes niveau/contexte/vigilance/lien/
+  capture sont ajoutées automatiquement à droite du Sheet, sans toucher aux
+  lignes existantes).
 ================================================================================
 -->
 </body>
