@@ -231,6 +231,17 @@
     .panel{padding:20px}
     .count{margin-left:0;width:100%;justify-content:center}
   }
+
+  /* ===== Panneau admin stats visites ===== */
+  #adminPanel{display:none;position:fixed;top:14px;right:14px;z-index:99;background:#fff;border:1.5px solid #c8d8ef;border-radius:14px;box-shadow:0 8px 32px -8px rgba(20,30,50,.22);padding:20px 22px;min-width:270px;max-width:320px;font-size:.88rem}
+  #adminPanel.show{display:block}
+  #adminPanel h4{margin:0 0 12px;font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .adm-close{margin-left:auto;background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--muted);padding:0 4px;line-height:1}
+  .adm-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);color:var(--text)}
+  .adm-row:last-child{border:none}
+  .adm-n{font-weight:700;color:var(--accent-dark)}
+  .adm-box{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--accent-dark)}
+  .adm-loading{color:var(--muted);text-align:center;padding:10px 0;font-style:italic}
 </style>
 </head>
 <body>
@@ -345,6 +356,11 @@
   </footer>
 </div>
 
+<div id="adminPanel">
+  <h4>🔐 Stats visites <button class="adm-close" id="admClose" title="Fermer">✕</button></h4>
+  <div id="admContent" class="adm-loading">Chargement…</div>
+</div>
+
 <script>
 /* ============================================================
    CONFIGURATION — URL de l'application web Google Apps Script (…/exec).
@@ -365,6 +381,7 @@ const DEMO_DATA = [
 ];
 
 let DEMO_MODE=false, allT=[], pendingImage=null, loaded=false;
+const SESSION_ID=(sessionStorage.getItem('_sid')||(()=>{const s=Math.random().toString(36).slice(2,10);sessionStorage.setItem('_sid',s);return s;})());
 
 /* ===== Helpers ===== */
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -383,6 +400,7 @@ function showView(name){
   $('view-'+name).classList.add('active');
   if(name==='accueil')updateHomeStat();
   if(name==='stats')computeStats();
+  trackView(name);
   window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();location.hash=b.dataset.go;}});
@@ -545,6 +563,31 @@ $('fSearch').addEventListener('input',render);
 initSelects();
 showView(location.hash.slice(1)||'accueil');
 load();
+
+/* ===== Suivi silencieux des visites ===== */
+function trackView(n){
+  if(!APPS_SCRIPT_URL||DEMO_MODE)return;
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'track',view:n,session:SESSION_ID})}).catch(()=>{});
+}
+
+/* ===== Panneau admin — accessible via ?admin dans l'URL ===== */
+const ADM_LABELS={accueil:'🏠 Page d\'accueil',consulter:'📖 Consulter les retours',partager:'✍️ Partager mon expérience',stats:'📊 Statistiques'};
+async function loadAdminPanel(){
+  const panel=$('adminPanel'),body=$('admContent');
+  panel.classList.add('show');
+  if(!APPS_SCRIPT_URL){body.innerHTML='<span>Mode démo — aucune donnée.</span>';return;}
+  try{
+    const res=await fetch(APPS_SCRIPT_URL+'?action=stats');
+    const d=await res.json();
+    const vues=d.vues||{};
+    const rows=Object.entries(ADM_LABELS).map(([k,lbl])=>`<div class="adm-row"><span>${lbl}</span><span class="adm-n">${vues[k]||0}</span></div>`).join('');
+    body.innerHTML=`<div class="adm-box"><span>📈 Pages vues totales</span><span>${d.total||0}</span></div>`+
+      `<div class="adm-box" style="margin-top:-2px"><span>👥 Sessions uniques</span><span>${d.sessions||0}</span></div>${rows}`;
+  }catch(e){body.innerHTML='<span>Erreur de chargement.</span>';}
+}
+$('admClose').addEventListener('click',()=>$('adminPanel').classList.remove('show'));
+if(new URLSearchParams(location.search).has('admin'))loadAdminPanel();
 </script>
 
 <!--
